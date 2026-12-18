@@ -70,6 +70,7 @@
 		66462B285567654030964E82 /* XboxModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF31DA26385ADF6CC87A8B27 /* XboxModel.swift */; };
 		66A1C24EA014CCFE9F04FD53 /* GameManagementButtonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3870CA70FD0707AC6D50A68 /* GameManagementButtonTests.swift */; };
 		66CA879CF26A64F7E3AB1077 /* EpicModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C2249CAA2BF6A77AF8E4C67 /* EpicModel.swift */; };
+		65AC11520CE244FEB7A5361B /* LocalFortnite.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEA094C351B24DA0A8503114 /* LocalFortnite.swift */; };
 		67E410310ED5E3C09C281EC5 /* AppIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 392C8304CA5920C60F184A09 /* AppIdentity.swift */; };
 		6CE6736098CB8CA628FED895 /* FriendsPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D5405CB088EA19AD505B1A0 /* FriendsPanel.swift */; };
 		6E37BA2FD0E1FEA85AE67073 /* SignInControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D237960BFC8153E4DEA065 /* SignInControls.swift */; };
@@ -227,6 +228,7 @@
 		29799AD08F09DCB017E281C4 /* StorefrontRowsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorefrontRowsTests.swift; sourceTree = "<group>"; };
 		2C14FE47CD2D41668ED13588 /* SteamInviteNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamInviteNotifier.swift; sourceTree = "<group>"; };
 		2C2249CAA2BF6A77AF8E4C67 /* EpicModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpicModel.swift; sourceTree = "<group>"; };
+		FEA094C351B24DA0A8503114 /* LocalFortnite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFortnite.swift; sourceTree = "<group>"; };
 		2C51BBFA5B0466D8EBD4376B /* StorefrontSortPopoverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorefrontSortPopoverTests.swift; sourceTree = "<group>"; };
 		302606122025D2880B13D324 /* GamesFolderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesFolderModel.swift; sourceTree = "<group>"; };
 		3129EB5421939DE94CE77A45 /* GameVersionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameVersionTests.swift; sourceTree = "<group>"; };
@@ -551,6 +553,7 @@
 				44DCC3423C462B62AC4A3D20 /* CompatibilityRatings.swift */,
 				FAF73BDBA41BEE185C11F0A2 /* DownloadsModel.swift */,
 				2C2249CAA2BF6A77AF8E4C67 /* EpicModel.swift */,
+				FEA094C351B24DA0A8503114 /* LocalFortnite.swift */,
 				A725C09D79F7AAE15FF19636 /* FriendsPresentation.swift */,
 				D8A3FCBBC5DDDA185687F82E /* GameAchievementsModel.swift */,
 				F557A4908FA105F51680717E /* GameAction.swift */,
@@ -1044,6 +1047,7 @@
 				B8C0A6095B61E3F2F6C841BB /* EpicGameDetailView.swift in Sources */,
 				016CDD4F01CA11E5ED771418 /* EpicKeychain.swift in Sources */,
 				66CA879CF26A64F7E3AB1077 /* EpicModel.swift in Sources */,
+				65AC11520CE244FEB7A5361B /* LocalFortnite.swift in Sources */,
 				928B1E3C6B130C0CDEACE449 /* EpicView.swift in Sources */,
 				B9802AC07F83CA487FA9F0F6 /* FriendConversation.swift in Sources */,
 				B84136E46FAE81E6A74F1FB7 /* FriendsModal.swift in Sources */,

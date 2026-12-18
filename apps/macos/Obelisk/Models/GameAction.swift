@@ -172,6 +172,15 @@ struct GameActions<Store: InstallationStorefront> {
         let isQueued = isQueued(selection)
         let kind = self.kind(of: game, session: ownSession, receipt: receipt, update: update,
                              resumes: resumes(selection), isQueued: isQueued)
+        // A card uses .mac as a placeholder until it has a receipt. Respect a
+        // real Mac installation and preserve controls for ongoing operations.
+        if LocalFortnite.matches(Store.storefront, id: Store.name(game)),
+           (receipt?.platform ?? (place == .library ? .windows : selection.platform)) == .windows {
+            switch kind {
+            case .download, .launch: return LocalFortnite.shared.action(in: place)
+            default: break
+            }
+        }
         let installations = installations
         return GameAction(
             kind: kind,

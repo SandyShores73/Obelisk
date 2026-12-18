@@ -244,6 +244,65 @@ final class EpicDownloadTests: XCTestCase {
         XCTAssertTrue(fixture.backend.actions.isEmpty)
     }
 
+    func testFortniteUsesTheLocalActionOnlyForItsWindowsBuild() async throws {
+        var fortnite = game("Fortnite")
+        let other = try await fixture(game: fortnite)
+        XCTAssertEqual(other.model.installations.selectedAction?.kind, .download(.install))
+
+        fortnite.namespace = "fn"
+        let windows = try await fixture(game: fortnite)
+        XCTAssertEqual(windows.model.installations.selectedAction?.kind, .launch)
+        XCTAssertEqual(libraryAction(fortnite, of: windows.model).title, LocalFortnite.shared.title)
+        XCTAssertTrue(windows.backend.actions.isEmpty)
+        windows.backend.publish {
+            $0.downloading = true
+            $0.transferGame = fortnite.libraryID
+            $0.gate = .action(fortnite.libraryID)
+        }
+        try await eventually { windows.model.installations.isDownloading }
+        XCTAssertEqual(windows.model.installations.selectedAction?.kind, .transferring(.files))
+        XCTAssertEqual(windows.model.installations.selectedAction?.isCancellable, true)
+
+        fortnite.macos = true
+        let native = try await fixture(game: fortnite, installed: .mac)
+        native.model.installations.selectedAction?.perform()
+        XCTAssertEqual(native.backend.actions, [.launch(native.receipt("Fortnite", platform: .mac))])
+    }
+
+    func testLocalFortniteOnlyRemembersAnApplicationAfterOpeningIt() async throws {
+        let domain = "LocalFortniteTests-" + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: domain))
+        let folder = FileManager.default.temporaryDirectory.appending(path: domain)
+        defer {
+            defaults.removePersistentDomain(forName: domain)
+            try? FileManager.default.removeItem(at: folder)
+        }
+        let app = folder.appending(path: "Fortnite.app", directoryHint: .isDirectory)
+        let local = LocalFortnite(defaults: defaults)
+        XCTAssertFalse(LocalFortnite.isGame(app))
+        XCTAssertFalse(LocalFortnite.isGame(Bundle.main.bundleURL))
+        let contents = app.appending(path: "Contents")
+        let binary = contents.appending(path: "MacOS/FortniteClient-Mac-Shipping")
+        try FileManager.default.createDirectory(at: binary.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let info = ["CFBundleExecutable": binary.lastPathComponent, "CFBundlePackageType": "APPL",
+                    "CFBundleIdentifier": "org.example." + domain]
+        try PropertyListEncoder().encode(info).write(to: contents.appending(path: "Info.plist"))
+        try FileManager.default.copyItem(at: URL(filePath: "/usr/bin/true"), to: binary)
+        XCTAssertTrue(LocalFortnite.isGame(app))
+        do {
+            try await local.launch(app) { _ in throw CocoaError(.fileReadUnknown) }
+            XCTFail("Expected the launch error")
+        } catch is CocoaError {}
+        XCTAssertNil(LocalFortnite(defaults: defaults).application)
+
+        var opened: URL?
+        try await local.launch(app) { opened = $0 }
+        XCTAssertEqual(opened, app)
+        XCTAssertEqual(LocalFortnite(defaults: defaults).application?.path, app.path)
+        try FileManager.default.removeItem(at: binary)
+        XCTAssertNil(LocalFortnite(defaults: defaults).application)
+    }
+
     /// The library's button for `game`, as its card and hero show it.
     private func libraryAction(_ game: EpicGame, of model: EpicModel) -> GameAction {
         GameActions(model.installations, in: .library)(model.librarySelection(game))

@@ -1,5 +1,19 @@
 <a name="readme-top"></a>
 
+## Obelisk Local for Fortnite
+
+This experimental Mac fork opens a separately installed Fortnite application. **It requires a working local client.** Epic currently [lists no supported Mac client](https://www.epicgames.com/help/c-34254770/c-38015632/a11059388?lang=en-US). The Windows download still requires [Linux kernel and boot security features](https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2) that [Voile](https://github.com/Zagrios/Voile) cannot provide.
+
+Build the Debug app using the [build guide](CONTRIBUTING.md). The download links below point to the upstream project. This fork uses separate preferences, library storage and sign-ins.
+
+1. Choose **Fortnite → Open local Fortnite…** in the menu bar, or open Fortnite in the Epic library.
+2. Select a trusted, installed Fortnite app. Obelisk checks the game executable and asks macOS to open the app. The game handles its own sign-in.
+3. After macOS accepts the launch, the fork remembers the path. Use **Fortnite → Choose another copy…** to switch apps.
+
+The fork leaves active transfers under the download queue’s control. It includes no game files, streaming service, or anti-cheat modifications. The tests cover routing and app selection with fixtures. Matchmaking remains unverified.
+
+---
+
 <div align="center">
   <img src="assets/readme/icon.png" alt="Obelisk icon" width="200" height="200">
   <h1>Obelisk</h1>

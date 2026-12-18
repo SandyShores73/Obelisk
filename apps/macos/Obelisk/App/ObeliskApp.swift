@@ -51,6 +51,15 @@ struct ObeliskApp: App {
                     .keyboardShortcut(",")
                     .disabled(model.presentedFriends != nil)
             }
+            CommandMenu("Fortnite") {
+                let local = LocalFortnite.shared
+                Button(local.title) { local.open() }
+                    .disabled(local.isOpening)
+                if local.application != nil {
+                    Button(L10n.string("ui.fortnite.change")) { local.open(choose: true) }
+                        .disabled(local.isOpening)
+                }
+            }
             CommandGroup(after: .sidebar) {
                 Button(L10n.string("app.refreshLibrary"), action: model.refresh)
                     .keyboardShortcut("r")

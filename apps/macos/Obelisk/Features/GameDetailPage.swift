@@ -278,7 +278,11 @@ struct GameDetailPage<Model: LibraryStorefront, HeroArtwork: View, Cover: View, 
 
     /// Obelisk's note on the game, in Obelisk's language.
     private var note: String? {
-        gameNote(storefront: Model.Store.storefront, id: Model.Store.name(game.id), language: L10n.languageCode)
+        if LocalFortnite.matches(Model.Store.storefront, id: Model.Store.name(game.id)),
+           installations.shownSelection()?.platform == .windows {
+            return L10n.string("ui.fortnite.explanation")
+        }
+        return gameNote(storefront: Model.Store.storefront, id: Model.Store.name(game.id), language: L10n.languageCode)
     }
 
     private var compatibility: GameCompatibilityButton? {

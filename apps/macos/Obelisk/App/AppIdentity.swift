@@ -4,7 +4,7 @@ enum AppIdentity {
     // Keep the display name independent of storage identifiers for a future rename.
     static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Obelisk"
     static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
-    static let storageIdentifier = "com.zagrios.obelisk"
+    static let storageIdentifier = "io.github.sandyshores73.obelisk"
     /// Obelisk's repository on GitHub.
     static let repository = URL(string: "https://github.com/Zagrios/obelisk")!
     /// Whether this process is the tests' host rather than an Obelisk of its
